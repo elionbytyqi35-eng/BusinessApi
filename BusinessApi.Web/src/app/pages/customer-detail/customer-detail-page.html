@@ -1,0 +1,80 @@
+<p><a routerLink="/customers">← Alle Kunden</a></p>
+
+@if (error(); as message) {
+  <div class="error">{{ message }}</div>
+}
+
+@if (loading()) {
+  <p class="muted">Lade Kunde …</p>
+} @else if (customer(); as c) {
+  <div class="page-header">
+    <h1>{{ c.name }}</h1>
+    <button class="danger" (click)="deleteCustomer()">Kunde löschen</button>
+  </div>
+
+  <section class="card">
+    <h2>Stammdaten</h2>
+    <form class="inline" [formGroup]="customerForm" (ngSubmit)="saveCustomer()">
+      <label>
+        Name
+        <input formControlName="name" />
+      </label>
+      <label>
+        E-Mail
+        <input formControlName="email" type="email" />
+      </label>
+      <button class="primary" type="submit" [disabled]="customerForm.pristine">Speichern</button>
+      @if (notice(); as n) {
+        <span class="muted">{{ n }}</span>
+      }
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="page-header">
+      <h2>Rechnungen</h2>
+      <span class="muted">Summe: <strong>{{ total() | currency: 'EUR' }}</strong></span>
+    </div>
+
+    <form class="inline" [formGroup]="invoiceForm" (ngSubmit)="addInvoice()">
+      <label>
+        Betrag (€)
+        <input formControlName="amount" type="number" step="0.01" min="0.01" placeholder="199,99" />
+      </label>
+      <button class="primary" type="submit">Rechnung anlegen</button>
+    </form>
+
+    @if (invoices().length === 0) {
+      <p class="muted">Keine Rechnungen.</p>
+    } @else {
+      <table>
+        <thead>
+          <tr><th>#</th><th class="num">Betrag</th><th></th></tr>
+        </thead>
+        <tbody>
+          @for (invoice of invoices(); track invoice.id) {
+            <tr>
+              <td class="muted">{{ invoice.id }}</td>
+              <td class="num">
+                @if (editingInvoiceId() === invoice.id) {
+                  <input [formControl]="editAmount" type="number" step="0.01" min="0.01" style="width: 8rem" />
+                } @else {
+                  {{ invoice.amount | currency: 'EUR' }}
+                }
+              </td>
+              <td class="actions">
+                @if (editingInvoiceId() === invoice.id) {
+                  <button class="small primary" (click)="saveInvoice(invoice)">Speichern</button>
+                  <button class="small" (click)="editingInvoiceId.set(null)">Abbrechen</button>
+                } @else {
+                  <button class="small" (click)="startEdit(invoice)">Bearbeiten</button>
+                  <button class="small danger" (click)="deleteInvoice(invoice)">Löschen</button>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </section>
+}

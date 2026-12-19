@@ -1,6 +1,6 @@
 # BusinessApi
 
-A REST API for managing customers and their invoices, built with ASP.NET Core 8, Entity Framework Core and SQL Server.
+A REST API for managing customers and their invoices, built with ASP.NET Core 8, Entity Framework Core and SQL Server, with an Angular frontend.
 
 ## Features
 
@@ -20,6 +20,7 @@ A REST API for managing customers and their invoices, built with ASP.NET Core 8,
 | ORM | Entity Framework Core 8 |
 | Database | SQL Server (Azure SQL Edge in Docker for local development) |
 | Docs | Swashbuckle / Swagger UI |
+| Frontend | Angular 22 (standalone components, signals) |
 
 ## Getting started
 
@@ -51,6 +52,18 @@ dotnet run --launch-profile http
 ```
 
 Open Swagger UI at **http://localhost:5217/swagger**.
+
+### 4. Run the Angular frontend (optional)
+
+Requires [Node.js](https://nodejs.org/) 22 or newer. With the API running:
+
+```bash
+cd BusinessApi.Web
+npm install
+npm start
+```
+
+Open **http://localhost:4200**. The dev server proxies `/api` to the API on port 5217.
 
 You can also send the requests in [`BusinessApi.Api/BusinessApi.Api.http`](BusinessApi.Api/BusinessApi.Api.http) directly from VS Code (REST Client extension), Visual Studio or Rider.
 

@@ -1,0 +1,72 @@
+<h1>Rechnungen</h1>
+
+@if (error(); as message) {
+  <div class="error">{{ message }}</div>
+}
+
+<section class="card">
+  <h2>Neue Rechnung</h2>
+  @if (!loading() && customers().length === 0) {
+    <p class="muted">Lege zuerst einen <a routerLink="/customers">Kunden</a> an.</p>
+  } @else {
+    <form class="inline" [formGroup]="form" (ngSubmit)="create()">
+      <label>
+        Kunde
+        <select formControlName="customerId">
+          <option [ngValue]="null" disabled>Bitte wählen …</option>
+          @for (c of customers(); track c.id) {
+            <option [ngValue]="c.id">{{ c.name }}</option>
+          }
+        </select>
+      </label>
+      <label>
+        Betrag (€)
+        <input formControlName="amount" type="number" step="0.01" min="0.01" placeholder="199,99" />
+      </label>
+      <button class="primary" type="submit">Anlegen</button>
+    </form>
+  }
+</section>
+
+<section class="card">
+  <div class="page-header">
+    <label>
+      Filter
+      <select [ngModel]="filterCustomerId()" (ngModelChange)="filterCustomerId.set($event)">
+        <option [ngValue]="null">Alle Kunden</option>
+        @for (c of customers(); track c.id) {
+          <option [ngValue]="c.id">{{ c.name }}</option>
+        }
+      </select>
+    </label>
+    <span class="muted">Summe: <strong>{{ total() | currency: 'EUR' }}</strong></span>
+  </div>
+
+  @if (loading()) {
+    <p class="muted">Lade Rechnungen …</p>
+  } @else if (visibleInvoices().length === 0) {
+    <p class="muted">Keine Rechnungen.</p>
+  } @else {
+    <table>
+      <thead>
+        <tr><th>#</th><th>Kunde</th><th class="num">Betrag</th><th></th></tr>
+      </thead>
+      <tbody>
+        @for (invoice of visibleInvoices(); track invoice.id) {
+          <tr>
+            <td class="muted">{{ invoice.id }}</td>
+            <td>
+              <a [routerLink]="['/customers', invoice.customerId]">
+                {{ customerNames().get(invoice.customerId) ?? 'Kunde #' + invoice.customerId }}
+              </a>
+            </td>
+            <td class="num">{{ invoice.amount | currency: 'EUR' }}</td>
+            <td class="actions">
+              <button class="small danger" (click)="remove(invoice)">Löschen</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>

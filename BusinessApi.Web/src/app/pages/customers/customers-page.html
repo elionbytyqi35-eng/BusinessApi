@@ -1,0 +1,47 @@
+<h1>Kunden</h1>
+
+@if (error(); as message) {
+  <div class="error">{{ message }}</div>
+}
+
+<section class="card">
+  <h2>Neuer Kunde</h2>
+  <form class="inline" [formGroup]="form" (ngSubmit)="create()">
+    <label>
+      Name
+      <input formControlName="name" placeholder="Muster GmbH" />
+    </label>
+    <label>
+      E-Mail
+      <input formControlName="email" type="email" placeholder="info@muster.de" />
+    </label>
+    <button class="primary" type="submit" [disabled]="saving()">Anlegen</button>
+  </form>
+</section>
+
+<section class="card">
+  @if (loading()) {
+    <p class="muted">Lade Kunden …</p>
+  } @else if (customers().length === 0) {
+    <p class="muted">Noch keine Kunden vorhanden.</p>
+  } @else {
+    <table>
+      <thead>
+        <tr><th>#</th><th>Name</th><th>E-Mail</th><th></th></tr>
+      </thead>
+      <tbody>
+        @for (customer of customers(); track customer.id) {
+          <tr>
+            <td class="muted">{{ customer.id }}</td>
+            <td><a [routerLink]="['/customers', customer.id]">{{ customer.name }}</a></td>
+            <td>{{ customer.email }}</td>
+            <td class="actions">
+              <button class="small" [routerLink]="['/customers', customer.id]">Öffnen</button>
+              <button class="small danger" (click)="remove(customer)">Löschen</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>
