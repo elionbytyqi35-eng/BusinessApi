@@ -1,0 +1,16 @@
+# Local development database only. Do not use these credentials anywhere else.
+services:
+  sqlserver:
+    # Azure SQL Edge runs natively on Apple Silicon and x64.
+    image: mcr.microsoft.com/azure-sql-edge:latest
+    container_name: businessapi-sql
+    environment:
+      ACCEPT_EULA: "1"
+      MSSQL_SA_PASSWORD: "BusinessApi_Dev123!"
+    ports:
+      - "1433:1433"
+    volumes:
+      - businessapi_sql_data:/var/opt/mssql
+
+volumes:
+  businessapi_sql_data:

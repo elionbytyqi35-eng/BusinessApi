@@ -1,0 +1,55 @@
+@host = http://localhost:5217
+
+### List customers
+GET {{host}}/api/customers
+Accept: application/json
+
+### Create customer
+POST {{host}}/api/customers
+Content-Type: application/json
+
+{
+  "name": "Muster GmbH",
+  "email": "info@muster.de"
+}
+
+### Get customer
+GET {{host}}/api/customers/1
+
+### Update customer
+PUT {{host}}/api/customers/1
+Content-Type: application/json
+
+{
+  "name": "Muster GmbH & Co. KG",
+  "email": "kontakt@muster.de"
+}
+
+### Invoices of a customer
+GET {{host}}/api/customers/1/invoices
+
+### Create invoice
+POST {{host}}/api/invoices
+Content-Type: application/json
+
+{
+  "customerId": 1,
+  "amount": 199.99
+}
+
+### List invoices (optional filter: ?customerId=1)
+GET {{host}}/api/invoices
+
+### Update invoice
+PUT {{host}}/api/invoices/1
+Content-Type: application/json
+
+{
+  "amount": 249.50
+}
+
+### Delete invoice
+DELETE {{host}}/api/invoices/1
+
+### Delete customer (409 if the customer still has invoices)
+DELETE {{host}}/api/customers/1
